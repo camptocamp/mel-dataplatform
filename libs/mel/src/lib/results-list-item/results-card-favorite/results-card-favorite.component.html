@@ -1,8 +1,7 @@
 <a
   [title]="record.title"
-  [tabIndex]="0"
-  (click)="mdSelect.emit(record)"
-  (keyup.enter)="mdSelect.emit(record)"
+  [attr.href]="linkHref"
+  target="_self"
   class="mel-card w-[330px] group gap-[9px] h-[110px] py-3 px-4 z-0"
   ><div class="flex justify-between gap-3">
     <h1 class="flex-shrink font-bold text-[17px] line-clamp-1">

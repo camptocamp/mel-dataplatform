@@ -29,6 +29,7 @@
         [numberOfResults]="10"
         [favoritesOnly]="hasFavorites$ | async"
         [sortBy]="'metadataDate'"
+        (mdSelect)="routerFacade.goToMetadata($event)"
       ></mel-datahub-results-list-carousel>
     </div>
   </div>

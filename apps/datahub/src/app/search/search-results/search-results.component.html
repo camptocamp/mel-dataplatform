@@ -10,6 +10,7 @@
   <mel-datahub-results-list-grid
     [numberOfResults]="pageSize"
     [sortBy]="'resourceDate'"
+    (mdSelect)="routerFacade.goToMetadata($event)"
   ></mel-datahub-results-list-grid>
   <div class="flex justify-center mt-16">
     @if (

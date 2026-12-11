@@ -3,6 +3,7 @@ import { importProvidersFrom, isDevMode, NgModule } from '@angular/core'
 import { BrowserModule } from '@angular/platform-browser'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import {
+  HOME_RECORD_DATASET_URL,
   MelDatahubFooterComponent,
   MelEmbeddedTranslateLoader,
 } from '@mel-dataplatform/mel'
@@ -17,6 +18,7 @@ import {
 import {
   FeatureSearchModule,
   LOGIN_URL,
+  RECORD_DATASET_URL_TOKEN,
   provideGn4,
   provideRepositoryUrl,
   SearchStateContainerDirective,
@@ -66,6 +68,7 @@ import { HomePageComponent } from './home/home-page/home-page.component'
       provide: LOGIN_URL,
       useFactory: () => '${current_url}?login',
     },
+    { provide: RECORD_DATASET_URL_TOKEN, useValue: HOME_RECORD_DATASET_URL },
   ],
   bootstrap: [AppComponent],
 })
