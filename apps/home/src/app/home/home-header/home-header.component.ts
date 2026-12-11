@@ -53,6 +53,10 @@ export class HomeHeaderComponent {
 
   translatedBannerMessage$ = this.platformService.translateKey(this.bannerKey)
 
+  onMetadataSelection(record: CatalogRecord) {
+    goFromHomeToRecord(record)
+  }
+
   onFuzzySearchSelection(record: CatalogRecord) {
     goFromHomeToRecord(record)
   }

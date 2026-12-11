@@ -397,6 +397,14 @@ describe('datasets', () => {
     })
     describe('Without a query on', () => {
       beforeEach(() => cy.visit('/'))
+      it('should have a href pointing to the dataset page', () => {
+        cy.get('mel-datahub-results-card-last-created')
+          .first()
+          .find('a')
+          .first()
+          .should('have.attr', 'href')
+          .and('match', /^dataset\/.+/)
+      })
       it('should return to the dataset list on the search page', () => {
         cy.get('mel-datahub-results-card-last-created').first().click()
 

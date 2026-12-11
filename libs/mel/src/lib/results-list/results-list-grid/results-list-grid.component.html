@@ -5,6 +5,7 @@
   ) {
     <mel-datahub-results-card-search
       [record]="record"
+      [linkHref]="recordUrlGetter(record)"
       (mdSelect)="onMetadataSelection($event)"
       (keyword)="onInfoKeywordClick($event)"
     ></mel-datahub-results-card-search>

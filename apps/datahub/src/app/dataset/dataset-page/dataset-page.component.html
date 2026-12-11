@@ -72,6 +72,7 @@
               ) {
                 <mel-datahub-results-card-last-created
                   [record]="record"
+                  [linkHref]="recordUrlGetter(record)"
                   (mdSelect)="onMetadataSelection($event)"
                   (keyword)="onInfoKeywordClick($event)"
                 ></mel-datahub-results-card-last-created>

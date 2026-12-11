@@ -1,14 +1,28 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core'
-import { CatalogRecord, Keyword } from 'geonetwork-ui'
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  inject,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core'
+import { CatalogRecord, Keyword, propagateToDocumentOnly } from 'geonetwork-ui'
+import { fromEvent, Subscription } from 'rxjs'
 
 @Component({
   selector: 'mel-datahub-results-list-item',
   template: '',
 })
-export class ResultsListItemComponent {
+export class ResultsListItemComponent implements OnInit, OnDestroy {
+  protected elementRef = inject(ElementRef)
+
   @Input() record: CatalogRecord
+  @Input() linkHref: string = null
   @Output() mdSelect = new EventEmitter<CatalogRecord>()
   @Output() keyword = new EventEmitter<Keyword>()
+  subscription = new Subscription()
 
   get shownOrganization() {
     return this.record?.ownerOrganization
@@ -25,7 +39,25 @@ export class ResultsListItemComponent {
     )
   }
 
+  // same as geonetwork-ui RecordPreviewComponent
+  ngOnInit(): void {
+    this.subscription.add(
+      fromEvent(this.elementRef.nativeElement, 'click').subscribe(
+        (event: Event) => {
+          event.preventDefault()
+          propagateToDocumentOnly(event)
+          this.mdSelect.emit(this.record)
+        }
+      )
+    )
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe()
+  }
+
   onKeywordClick(keyword: Keyword, event: Event) {
+    event.preventDefault()
     event.stopPropagation()
     this.keyword.emit(keyword)
   }
