@@ -11,6 +11,7 @@ import {
   DatasetServiceDistribution,
   getFileFormat,
   getLinkPriority,
+  getMimeTypePriority,
   MdViewFacade,
 } from 'geonetwork-ui'
 import { catchError, combineLatest, map, of, switchMap } from 'rxjs'
@@ -89,16 +90,16 @@ export class DatasetLinksComponent {
           : [of([] as DatasetDownloadDistribution[])]),
       ]).pipe(
         map(flattenArray),
-        map(removeDuplicateLinks),
         map((downloadLinks) => {
           return [...otherLinks, ...downloadLinks, ...esriRestLinks]
         }),
         map(removeLinksWithUnknownFormat),
+        map(sortLinks),
+        map(removeDuplicateLinks),
         catchError((e) => {
           this.error = e.message
           return of([...otherLinks, ...esriRestLinks])
-        }),
-        map(sortLinks)
+        })
       )
     })
   )
@@ -131,6 +132,10 @@ const sortLinks = (allLinks) =>
       a: DatasetDownloadDistribution,
       b: DatasetDownloadDistribution
     ): number => {
-      return getLinkPriority(b) - getLinkPriority(a)
+      const diffPriority = getLinkPriority(b) - getLinkPriority(a)
+      if (diffPriority !== 0) {
+        return diffPriority
+      }
+      return getMimeTypePriority(a) - getMimeTypePriority(b)
     }
   )
