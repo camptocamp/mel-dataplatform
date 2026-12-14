@@ -10,6 +10,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { Router, RouterModule } from '@angular/router'
 import { setCacheExpiryDuration } from '@camptocamp/ogc-client'
 import {
+  DATAHUB_RECORD_DATASET_URL,
   MelDatahubFooterComponent,
   MelEmbeddedTranslateLoader,
 } from '@mel-dataplatform/mel'
@@ -33,6 +34,7 @@ import {
   LOGIN_URL,
   provideGn4,
   provideRepositoryUrl,
+  RECORD_DATASET_URL_TOKEN,
   SearchRouterContainerDirective,
   ThemeService,
   TRANSLATE_DEFAULT_CONFIG,
@@ -116,6 +118,7 @@ import { ViewportScroller } from '@angular/common'
       useFactory: () => true,
     },
     { provide: FieldsService, useClass: MelFieldsService },
+    { provide: RECORD_DATASET_URL_TOKEN, useValue: DATAHUB_RECORD_DATASET_URL },
     GeorchestraPlatformService,
   ],
   bootstrap: [AppComponent],

@@ -55,6 +55,16 @@ describe('home', () => {
           .first()
           .as('firstResult')
       })
+      it('should have a href pointing to the dataset page in the catalogue', () => {
+        cy.get('@firstResult')
+          .find('a')
+          .first()
+          .should(
+            'have.attr',
+            'href',
+            '/catalogue/dataset/n_tri_lill_inondable_s_059'
+          )
+      })
       it('should create correct url to open the dataset page in the same application on click', () => {
         cy.get('@firstResult').click()
         cy.url().should(

@@ -1,6 +1,9 @@
 import { CommonModule } from '@angular/common'
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core'
-import { ResultsCardLastCreatedComponent } from '@mel-dataplatform/mel'
+import {
+  getRecordUrl,
+  ResultsCardLastCreatedComponent,
+} from '@mel-dataplatform/mel'
 import { TranslateDirective } from '@ngx-translate/core'
 import {
   CatalogRecord,
@@ -8,6 +11,7 @@ import {
   ErrorType,
   Keyword,
   MdViewFacade,
+  RECORD_DATASET_URL_TOKEN,
   RouterFacade,
 } from 'geonetwork-ui'
 import { combineLatest, filter, map, startWith } from 'rxjs'
@@ -37,6 +41,9 @@ import { DatasetVisualisationComponent } from '../dataset-visualisation/dataset-
 export class DatasetPageComponent {
   public facade: MdViewFacade = inject(MdViewFacade)
   protected routerFacade: RouterFacade = inject(RouterFacade)
+  private recordDatasetUrlTemplate = inject(RECORD_DATASET_URL_TOKEN, {
+    optional: true,
+  })
 
   displayMap$ = combineLatest([
     this.facade.mapApiLinks$,
@@ -84,6 +91,10 @@ export class DatasetPageComponent {
 
   onInfoKeywordClick(keyword: Keyword) {
     this.routerFacade.updateSearch({ q: keyword.label })
+  }
+
+  recordUrlGetter(record: CatalogRecord): string {
+    return getRecordUrl(this.recordDatasetUrlTemplate, record)
   }
 
   onMetadataSelection(metadata: CatalogRecord): void {

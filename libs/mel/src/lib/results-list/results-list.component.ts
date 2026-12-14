@@ -1,4 +1,12 @@
-import { Component, inject, Input, OnDestroy, OnInit } from '@angular/core'
+import {
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core'
 import { Store } from '@ngrx/store'
 import {
   CatalogRecord,
@@ -6,13 +14,14 @@ import {
   FieldFilters,
   FIELDS_BRIEF,
   Keyword,
+  RECORD_DATASET_URL_TOKEN,
   RouterFacade,
   SearchFacade,
   SearchService,
   SortByField,
 } from 'geonetwork-ui'
 import { Subscription } from 'rxjs'
-import { goFromHomeToRecord, goFromHomeToSearch } from '../route.utils'
+import { getRecordUrl, goFromHomeToSearch } from '../route.utils'
 
 const SORT_BY_RESOURCE_DATE: SortByField = ['desc', 'resourceDate.date']
 
@@ -28,6 +37,11 @@ export class ResultsListComponent implements OnInit, OnDestroy {
   protected routerFacade = inject(RouterFacade, { optional: true })
   protected favoritesService = inject(FavoritesService)
   protected store = inject(Store)
+  private recordDatasetUrlTemplate = inject(RECORD_DATASET_URL_TOKEN, {
+    optional: true,
+  })
+
+  @Output() mdSelect = new EventEmitter<CatalogRecord>()
 
   @Input() set favoritesOnly(value: boolean) {
     this.favoritesOnlyValue = value
@@ -87,11 +101,11 @@ export class ResultsListComponent implements OnInit, OnDestroy {
     }
   }
 
+  recordUrlGetter(record: CatalogRecord): string {
+    return getRecordUrl(this.recordDatasetUrlTemplate, record)
+  }
+
   onMetadataSelection(metadata: CatalogRecord): void {
-    if (this.routerFacade) {
-      this.routerFacade.goToMetadata(metadata)
-    } else {
-      goFromHomeToRecord(metadata)
-    }
+    this.mdSelect.emit(metadata)
   }
 }

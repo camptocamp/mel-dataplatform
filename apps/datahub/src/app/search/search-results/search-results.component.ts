@@ -6,6 +6,7 @@ import {
 } from '@mel-dataplatform/mel'
 import { TranslateDirective } from '@ngx-translate/core'
 import {
+  RouterFacade,
   SearchFacade,
   SearchService,
   SpinningLoaderComponent,
@@ -27,6 +28,7 @@ import {
 export class SearchResultsComponent {
   protected searchFacade = inject(SearchFacade)
   protected searchService = inject(SearchService)
+  protected routerFacade = inject(RouterFacade)
 
   pageSize = 18
   totalPages_: number
