@@ -6,7 +6,7 @@ FROM nginx/nginx-unprivileged:1.31.9-alpine
 ARG APP_NAME="catalogue"
 ENV APP_NAME=${APP_NAME}
 
-COPY dist/apps/${APP_NAME}/browser /usr/share/nginx/html/${APP_NAME}
+COPY --chown=nginx:nginx dist/apps/${APP_NAME}/browser /usr/share/nginx/html/${APP_NAME}
 COPY tools/docker/docker-entrypoint.sh /
 
 COPY tools/webcomponent/wc-embedder.html /usr/share/nginx/html/${APP_NAME}
