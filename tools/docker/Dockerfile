@@ -1,7 +1,7 @@
 # This dockerfile should work for all traditional apps,
 # i.e. it only sets up a nginx server with the app dist folder
 
-FROM nginx/nginx-unprivileged:1.31.9
+FROM nginx/nginx-unprivileged:1.31.9-alpine
 
 ARG APP_NAME="catalogue"
 ENV APP_NAME=${APP_NAME}
