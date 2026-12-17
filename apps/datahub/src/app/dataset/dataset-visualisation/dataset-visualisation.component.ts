@@ -7,13 +7,13 @@ import {
   Input,
   OnDestroy,
   OnInit,
+  viewChild,
 } from '@angular/core'
 import { MatTabsModule } from '@angular/material/tabs'
 import { MelButtonComponent } from '@mel-dataplatform/mel'
 import { TranslateDirective, TranslatePipe } from '@ngx-translate/core'
 import {
   DataService,
-  DatasetOnlineResource,
   DataViewShareComponent,
   DatavizConfigModel,
   getIsMobile,
@@ -29,7 +29,6 @@ import {
   startWith,
   Subscription,
   switchMap,
-  take,
 } from 'rxjs'
 import { MelDataViewComponent } from './data-view/data-view.component'
 import { MelMapViewComponent } from './map-view/map-view.component'
@@ -65,8 +64,13 @@ export class DatasetVisualisationComponent implements OnInit, OnDestroy {
   )
   private cdr: ChangeDetectorRef = inject(ChangeDetectorRef)
 
+  mapView = viewChild<MelMapViewComponent>('mapView')
+  tableView = viewChild<MelDataViewComponent>('tableView')
+  chartView = viewChild<MelDataViewComponent>('chartView')
+
   @Input()
   set recordUuid(value: string) {
+    if (value !== this.recordUuid$.value) this.userSelectedView = null
     this.recordUuid$.next(value)
   }
   get recordUuid(): string {
@@ -90,21 +94,21 @@ export class DatasetVisualisationComponent implements OnInit, OnDestroy {
   private readonly VIEW_PRIORITY = ['map', 'table', 'stac'] as const
 
   subscription: Subscription
-  selectedLink$ = new BehaviorSubject<DatasetOnlineResource>(null)
   selectedView$ = new BehaviorSubject(null)
   selectedIndex$ = new BehaviorSubject(0)
-  selectedTMSStyle$ = new BehaviorSubject(0)
+  private userSelectedView: string = null
 
-  displayMap$ = combineLatest([
+  private mapAvailable$ = combineLatest([
     this.mdViewFacade.mapApiLinks$,
     this.mdViewFacade.geoDataLinksWithGeometry$,
   ]).pipe(
     map(
       ([mapApiLinks, geoDataLinksWithGeometry]) =>
         mapApiLinks?.length > 0 || geoDataLinksWithGeometry?.length > 0
-    ),
-    startWith(false)
+    )
   )
+
+  displayMap$ = this.mapAvailable$.pipe(startWith(false))
 
   displayData$ = combineLatest([
     this.mdViewFacade.dataLinks$,
@@ -160,8 +164,9 @@ export class DatasetVisualisationComponent implements OnInit, OnDestroy {
   )
 
   ngOnInit(): void {
+    // wait for the map availability: do not choose another view first
     this.subscription = combineLatest([
-      this.displayMap$,
+      this.mapAvailable$,
       this.displayData$,
       this.config$,
       this.isMobile$,
@@ -206,7 +211,9 @@ export class DatasetVisualisationComponent implements OnInit, OnDestroy {
     config: DatavizConfigModel | null,
     availableViews: Set<string>
   ): string | null {
-    if (config && availableViews.has(config.view)) {
+    if (availableViews.has(this.userSelectedView)) {
+      return this.userSelectedView
+    } else if (config && availableViews.has(config.view)) {
       return config.view
     } else {
       return this.getDefaultView(availableViews)
@@ -231,43 +238,24 @@ export class DatasetVisualisationComponent implements OnInit, OnDestroy {
     this.selectedView$.next(view)
     this.selectedIndex$.next(tabIndex)
 
-    if (config) {
-      this.selectedLink$.next(config.source)
-      this.datavizConfig = { ...config, view }
-    } else {
-      this.datavizConfig = {
-        source: this.selectedLink$.value,
-        view: view,
-      }
-    }
+    this.datavizConfig = config
   }
 
   saveDatavizConfig() {
     this.savingStatus = 'saving'
-    combineLatest([
-      this.selectedView$,
-      this.selectedLink$,
-      this.mdViewFacade.chartConfig$,
-      this.selectedTMSStyle$,
-    ])
-      .pipe(
-        take(1),
-        map(([selectedView, selectedLink, chartConfig, selectedTMSStyle]) => {
-          return this.dataService.writeConfigAsJSON({
-            view: selectedView,
-            source: selectedLink,
-            chartConfig: selectedView === 'chart' ? chartConfig : null,
-            styleTMSIndex: selectedView === 'map' ? selectedTMSStyle : null,
-          })
-        }),
-        switchMap((config) =>
-          this.platformServiceInterface.attachFileToRecord(
-            this.recordUuid,
-            config,
-            true
-          )
-        )
-      )
+    const views = {
+      map: this.mapView,
+      table: this.tableView,
+      chart: this.chartView,
+    }
+    const view = this.selectedView$.value
+    const config: DatavizConfigModel = views[view]?.()?.getDatavizConfig() ?? {
+      view,
+      source: null,
+    }
+    const fileConfig = this.dataService.writeConfigAsJSON(config)
+    this.platformServiceInterface
+      .attachFileToRecord(this.recordUuid, fileConfig, true)
       .subscribe({
         next: () => {
           this.savingStatus = 'saved'
@@ -289,11 +277,10 @@ export class DatasetVisualisationComponent implements OnInit, OnDestroy {
   }
 
   onTabIndexChange(index: number): void {
+    if (index === this.selectedIndex$.value) return
     const view = this.views[index]
+    this.userSelectedView = view
+    this.selectedIndex$.next(index)
     this.selectedView$.next(view)
-  }
-
-  onSelectedLinkChange(link: DatasetOnlineResource) {
-    this.selectedLink$.next(link)
   }
 }
