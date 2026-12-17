@@ -32,6 +32,7 @@ import {
 } from 'rxjs'
 import { MelDataViewComponent } from './data-view/data-view.component'
 import { MelMapViewComponent } from './map-view/map-view.component'
+import { PreviewMdViewFacade } from './preview-md-view.facade'
 
 @Component({
   selector: 'mel-datahub-dataset-visualisation',
@@ -55,6 +56,8 @@ import { MelMapViewComponent } from './map-view/map-view.component'
     MelMapViewComponent,
     MelDataViewComponent,
   ],
+  // the map preview only shows WMS/WMTS sources
+  providers: [{ provide: MdViewFacade, useClass: PreviewMdViewFacade }],
 })
 export class DatasetVisualisationComponent implements OnInit, OnDestroy {
   public mdViewFacade = inject(MdViewFacade)
