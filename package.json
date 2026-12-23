@@ -46,7 +46,7 @@
     "zone.js": "0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "20.3.32",
+    "@angular-devkit/build-angular": "22.3.2",
     "@angular-devkit/core": "20.3.12",
     "@angular-devkit/schematics": "20.3.12",
     "@angular-eslint/eslint-plugin": "20.6.0",
@@ -56,7 +56,7 @@
     "@angular/compiler-cli": "20.3.19",
     "@angular/language-service": "20.3.19",
     "@ngrx/store-devtools": "20.1.0",
-    "@nx/angular": "~22.6.0",
+    "@nx/angular": "~24.1.1",
     "@nx/cypress": "22.0.4",
     "@nx/eslint": "22.0.4",
     "@nx/eslint-plugin": "22.0.4",
