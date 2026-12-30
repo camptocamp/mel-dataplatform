@@ -3,29 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "apps/home-e2e/src",
-  "targets": {
-    "e2e": {
-      "executor": "@nx/cypress:cypress",
-      "options": {
-        "cypressConfig": "apps/home-e2e/cypress.config.ts",
-        "testingType": "e2e",
-        "browser": "chrome",
-        "devServerTarget": "home:serve:development"
-      },
-      "configurations": {
-        "production": {
-          "devServerTarget": "home:serve:production"
-        },
-        "ci": {
-          "devServerTarget": "home:serve-static"
-        }
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    }
-  },
   "tags": [],
-  "implicitDependencies": ["home"]
+  "implicitDependencies": ["home"],
+  "targets": {}
 }
