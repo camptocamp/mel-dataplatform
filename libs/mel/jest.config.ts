@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'mel',
   preset: '../../jest.preset.js',
