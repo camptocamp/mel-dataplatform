@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClient, withXhr } from '@angular/common/http'
 import {
   importProvidersFrom,
   isDevMode,
@@ -95,7 +95,7 @@ import { ViewportScroller } from '@angular/common'
   ],
   providers: [
     provideNgReflectAttributes(),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     importProvidersFrom(FeatureSearchModule),
     provideGn4(),
     { provide: GEONETWORK_UI_VERSION, useValue: environment.version },

@@ -62,7 +62,7 @@ export class DatasetHeaderComponent {
   }
 
   back(): void {
-    if (this.router.lastSuccessfulNavigation?.previousNavigation) {
+    if (this.router.lastSuccessfulNavigation()?.previousNavigation) {
       this.location.back()
     } else {
       this.router.navigateByUrl('/search')

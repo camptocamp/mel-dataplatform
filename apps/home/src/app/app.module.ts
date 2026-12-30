@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http'
+import { provideHttpClient, withXhr } from '@angular/common/http'
 import { importProvidersFrom, isDevMode, NgModule } from '@angular/core'
 import { BrowserModule } from '@angular/platform-browser'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
@@ -60,7 +60,7 @@ import { HomePageComponent } from './home/home-page/home-page.component'
     MelDatahubFooterComponent,
   ],
   providers: [
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     importProvidersFrom(FeatureSearchModule),
     provideGn4(),
     provideRepositoryUrl(() => '/geonetwork/srv/api'),

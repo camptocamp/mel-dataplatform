@@ -30,7 +30,9 @@
   @if (shownOrganization?.logoUrl?.href) {
     <gn-ui-thumbnail
       class="absolute right-[10px] bottom-[10px] w-[80px] h-[80px]"
-      [thumbnailUrl]="shownOrganization?.logoUrl?.href"
+      [thumbnailUrl]="
+        $safeNavigationMigration(shownOrganization?.logoUrl?.href)
+      "
       fit="contain"
     ></gn-ui-thumbnail>
   }

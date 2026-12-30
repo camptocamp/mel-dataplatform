@@ -7,12 +7,14 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ChangeDetectionStrategy,
 } from '@angular/core'
 import { CatalogRecord, Keyword, propagateToDocumentOnly } from 'geonetwork-ui'
 import { fromEvent, Subscription } from 'rxjs'
 
 @Component({
   selector: 'mel-datahub-results-list-item',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class ResultsListItemComponent implements OnInit, OnDestroy {

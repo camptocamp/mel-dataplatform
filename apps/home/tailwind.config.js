@@ -1,4 +1,4 @@
-const baseConfig = require('../../node_modules/geonetwork-ui/tailwind.base.config')
+const baseConfig = require('geonetwork-ui/tailwind.base.config.js')
 const { createGlobPatternsForDependencies } = require('@nx/angular/tailwind')
 const { join } = require('path')
 

@@ -3,28 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "apps/datahub-e2e/src",
-  "targets": {
-    "e2e": {
-      "executor": "@nx/cypress:cypress",
-      "options": {
-        "cypressConfig": "apps/datahub-e2e/cypress.config.ts",
-        "testingType": "e2e",
-        "devServerTarget": "mel-datahub:serve:development"
-      },
-      "configurations": {
-        "production": {
-          "devServerTarget": "mel-datahub:serve:production"
-        },
-        "ci": {
-          "devServerTarget": "mel-datahub:serve-static"
-        }
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    }
-  },
   "tags": [],
-  "implicitDependencies": ["mel-datahub"]
+  "implicitDependencies": ["mel-datahub"],
+  "targets": {}
 }

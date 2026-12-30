@@ -60,18 +60,15 @@ export class SearchHeaderComponent {
     const bothEmptyOrNullOrUndefined =
       isEmptyOrNullOrUndefined(currentProducerFilter) &&
       isEmptyOrNullOrUndefined(previousProducerFilter)
-    let hasChanged = false
     if (
       bothEmptyOrNullOrUndefined ||
       JSON.stringify(currentProducerFilter) ===
         JSON.stringify(previousProducerFilter)
     ) {
       return false
-    } else {
-      hasChanged = true
     }
     this.previousFilters = { ...filters }
-    return hasChanged ? filters : null
+    return filters
   }
 
   hasFavorites$ = this.favoritesService.myFavoritesUuid$.pipe(

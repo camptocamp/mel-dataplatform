@@ -24,7 +24,8 @@ export function loadAppConfig() {
         throw new Error(
           `An error occurred when parsing the configuration file: ${
             (e as Error).message
-          }`
+          }`,
+          { cause: e }
         )
       }
       const errors = []
