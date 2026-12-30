@@ -1,10 +1,10 @@
 import { provideZoneChangeDetection } from '@angular/core'
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic'
+import { platformBrowser } from '@angular/platform-browser'
 import { AppModule } from './app/app.module'
 import { loadAppConfig } from '@mel-dataplatform/mel'
 
 loadAppConfig().then(() => {
-  platformBrowserDynamic()
+  platformBrowser()
     .bootstrapModule(AppModule, {
       applicationProviders: [provideZoneChangeDetection()],
     })
