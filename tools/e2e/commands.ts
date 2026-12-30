@@ -24,6 +24,7 @@ declare namespace Cypress {
     addTranslationKey(): void
     removeTranslationKey(): void
     deleteAttachment(recordId: string, filename: string): void
+    allowClipboard(): void
   }
 }
 
@@ -68,6 +69,20 @@ Cypress.Commands.add(
     return cy.window()
   }
 )
+
+// Chrome asks for a permission before giving access to the clipboard
+Cypress.Commands.add('allowClipboard', () => {
+  cy.wrap(
+    Cypress.automation('remote:debugger:protocol', {
+      command: 'Browser.grantPermissions',
+      params: {
+        permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'],
+        origin: window.location.origin,
+      },
+    }),
+    { log: false }
+  )
+})
 
 Cypress.Commands.add('signOut', () => {
   cy.visit('/geonetwork/srv/eng/catalog.search#/home')

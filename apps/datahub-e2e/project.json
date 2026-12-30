@@ -9,6 +9,7 @@
       "options": {
         "cypressConfig": "apps/datahub-e2e/cypress.config.ts",
         "testingType": "e2e",
+        "browser": "chrome",
         "devServerTarget": "mel-datahub:serve:development"
       },
       "configurations": {

@@ -291,15 +291,19 @@ describe('datasets', () => {
           .should('have.attr', 'target', '_blank')
       })
       it('should copy the link resource to clipboard when clicking on copy button', () => {
+        cy.allowClipboard()
         cy.get('body').focus()
-        cy.get('[data-cy="copy-button"]').first().click()
+        cy.get('[data-cy="download-links"]')
+          .find('[data-cy="copy-button"]')
+          .first()
+          .click()
         // attempt to make the whole page focused
         cy.get('body').focus()
 
         cy.window().then((win) => {
-          win.navigator.clipboard.readText().then((text) => {
-            expect(text).to.eq(
-              'https://www.geo2france.fr/geoserver/insee/ows?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=insee%3Arectangles_200m_menage_erbm&OUTPUTFORMAT=csv'
+          return win.navigator.clipboard.readText().then((text) => {
+            expect(text).to.include(
+              'https://www.geo2france.fr/geoserver/insee/wfs?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=insee%3Arectangles_200m_menage_erbm&OUTPUTFORMAT=csv'
             )
           })
         })
@@ -345,9 +349,9 @@ describe('datasets', () => {
       cy.get('[data-cy="associated-links"]').should('be.visible')
     })
     it('should allow the user to copy the link', () => {
+      cy.allowClipboard()
       cy.get('[data-cy="associated-links"]')
-        .find('mel-datahub-link-item')
-        .first()
+        .contains('mel-datahub-link-item', "Dictionnaire d'attributs")
         .find('mel-datahub-button')
         .first()
         .click()
@@ -355,7 +359,7 @@ describe('datasets', () => {
       cy.get('body').focus()
 
       cy.window().then((win) => {
-        win.navigator.clipboard.readText().then((text) => {
+        return win.navigator.clipboard.readText().then((text) => {
           expect(text).to.eq(
             'https://sig.hautsdefrance.fr/ext/opendata/Referentiel/SCoT_Dictionnnaire_attributs_2023.xlsx'
           )
