@@ -6,6 +6,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ChangeDetectionStrategy,
 } from '@angular/core'
 import { Store } from '@ngrx/store'
 import {
@@ -29,6 +30,7 @@ const SORT_BY_METADATA_DATE: SortByField = ['desc', 'createDate']
 
 @Component({
   selector: 'mel-datahub-results-list',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
 export class ResultsListComponent implements OnInit, OnDestroy {

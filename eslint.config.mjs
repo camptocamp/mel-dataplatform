@@ -63,6 +63,7 @@ export const angularConfig = ({ directivePrefix, componentPrefix }) => [
         },
       ],
       '@angular-eslint/prefer-standalone': 'off',
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
     },
   },
   ...nx.configs['flat/angular-template'],
